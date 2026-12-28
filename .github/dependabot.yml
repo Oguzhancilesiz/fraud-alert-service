@@ -5,9 +5,16 @@ updates:
     schedule: { interval: monthly }
     groups:
       all: { patterns: ["*"] }
-  - package-ecosystem: github-actions
+    # Major versions follow the .NET release, and this project stays on the LTS one.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: docker
     directory: /
     schedule: { interval: monthly }
-  - package-ecosystem: docker
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
