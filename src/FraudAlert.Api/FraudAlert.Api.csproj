@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\FraudAlert.Domain\FraudAlert.Domain.csproj" />
+    <ProjectReference Include="..\FraudAlert.Infrastructure\FraudAlert.Infrastructure.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="Scalar.AspNetCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="Model\fraud-model.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

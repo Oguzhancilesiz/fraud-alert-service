@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\FraudAlert.Domain\FraudAlert.Domain.csproj" />
+    <ProjectReference Include="..\..\tools\FraudAlert.Simulator\FraudAlert.Simulator.csproj" />
+    <PackageReference Include="xunit.v3" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\src\FraudAlert.Api\Model\fraud-model.json" Link="fraud-model.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

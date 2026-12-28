@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FraudAlert.Api/FraudAlert.Api.csproj" />
+    <Project Path="src/FraudAlert.Domain/FraudAlert.Domain.csproj" />
+    <Project Path="src/FraudAlert.Infrastructure/FraudAlert.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FraudAlert.IntegrationTests/FraudAlert.IntegrationTests.csproj" />
+    <Project Path="tests/FraudAlert.UnitTests/FraudAlert.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/FraudAlert.Simulator/FraudAlert.Simulator.csproj" />
+  </Folder>
+</Solution>

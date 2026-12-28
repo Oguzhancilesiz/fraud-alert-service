@@ -1,0 +1,54 @@
+# Local demo. scripts/demo.sh creates .env with random keys; nothing secret is kept in the repository.
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: fraud
+      POSTGRES_USER: fraud
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?run scripts/demo.sh first}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -U fraud -d fraud
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build: .
+    image: fraud-alert-service
+    command: ["--migrate"]
+    environment: &environment
+      ASPNETCORE_ENVIRONMENT: Development # turns on the API reference at /docs
+      ConnectionStrings__Database: Host=database;Database=fraud;Username=fraud;Password=${DATABASE_PASSWORD}
+      Privacy__AccountHashKey: ${ACCOUNT_HASH_KEY}
+      Auth__Clients__0__Name: payments
+      Auth__Clients__0__Role: scorer
+      Auth__Clients__0__KeySha256: ${SCORER_API_KEY_SHA256}
+      Auth__Clients__1__Name: analyst
+      Auth__Clients__1__Role: analyst
+      Auth__Clients__1__KeySha256: ${ANALYST_API_KEY_SHA256}
+      Auth__Clients__2__Name: admin
+      Auth__Clients__2__Role: admin
+      Auth__Clients__2__KeySha256: ${ADMIN_API_KEY_SHA256}
+      RateLimit__PermitsPerSecond: 2000
+    depends_on:
+      database:
+        condition: service_healthy
+
+  api:
+    build: .
+    image: fraud-alert-service
+    environment: *environment
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs: /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  database:

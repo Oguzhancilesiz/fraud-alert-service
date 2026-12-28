@@ -1,0 +1,72 @@
+{
+  "version": "synthetic-lr-1",
+  "bias": -8.629375,
+  "features": [
+    {
+      "name": "amount_log",
+      "mean": 6.201351,
+      "stdDev": 0.96411,
+      "weight": 0.78529
+    },
+    {
+      "name": "amount_vs_average_log",
+      "mean": -0.274408,
+      "stdDev": 0.795674,
+      "weight": 0.4291
+    },
+    {
+      "name": "new_device",
+      "mean": 0.01449,
+      "stdDev": 0.119497,
+      "weight": 0.258375
+    },
+    {
+      "name": "new_beneficiary",
+      "mean": 0.051076,
+      "stdDev": 0.220152,
+      "weight": 0.554623
+    },
+    {
+      "name": "hour_rarity",
+      "mean": 0.719707,
+      "stdDev": 0.138736,
+      "weight": 0.333841
+    },
+    {
+      "name": "count_10m",
+      "mean": 0.026157,
+      "stdDev": 0.183859,
+      "weight": 0.069514
+    },
+    {
+      "name": "count_24h",
+      "mean": 1.405818,
+      "stdDev": 1.266474,
+      "weight": 0.304372
+    },
+    {
+      "name": "travel_speed_log",
+      "mean": 0.811909,
+      "stdDev": 1.103244,
+      "weight": 0.773767
+    },
+    {
+      "name": "other_senders",
+      "mean": 0.002793,
+      "stdDev": 0.137545,
+      "weight": 0.914672
+    },
+    {
+      "name": "small_card_purchases_1h",
+      "mean": 0.003565,
+      "stdDev": 0.1131,
+      "weight": 1.705728
+    },
+    {
+      "name": "high_risk_merchant",
+      "mean": 0.006711,
+      "stdDev": 0.081648,
+      "weight": 0.132294
+    }
+  ]
+}
